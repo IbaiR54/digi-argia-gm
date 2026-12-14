@@ -3,34 +3,907 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ARGIA Instalación Conectada</title>
-  <!-- Tailwind CSS (estilos) desde la nube (CDN) -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-</head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  <meta name="description" content="ARGIA Instalaciones Eléctricas: instalaciones, mantenimiento y soluciones eléctricas para empresas y hogares de Bizkaia desde 2001.">
+  <meta name="theme-color" content="#071629">
+  <title>ARGIA | Instalaciones Eléctricas en Bizkaia</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --azul-noche: #071629;
+      --azul-profundo: #0c2340;
+      --azul: #1265e8;
+      --azul-claro: #eaf2ff;
+      --texto: #17283d;
+      --texto-suave: #607087;
+      --fondo: #f5f8fc;
+      --blanco: #fff;
+      --borde: #e2e9f2;
+      --ancho: 1160px;
+    }
 
-  <!-- CABECERA Y MENÚ (Sprint 1: añadid aquí los enlaces a vuestras páginas) -->
-  <header class="bg-slate-900 text-white">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="index.html" class="font-bold text-lg">ARGIA <span class="text-amber-400">Instalación Conectada</span></a>
-      <nav class="text-sm text-slate-300">Menú en construcción</nav>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .contenedor {
+      width: min(var(--ancho), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .cabecera {
+      position: relative;
+      z-index: 1;
+      background: var(--azul-noche);
+      color: var(--blanco);
+    }
+
+    .barra {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .marca {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+
+    .marca-simbolo {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #347ce6;
+      border-radius: 12px;
+      background: #102b4b;
+      color: #72a8ff;
+    }
+
+    .marca-simbolo svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .marca-texto {
+      display: grid;
+      line-height: 1.15;
+    }
+
+    .marca-texto strong {
+      font-size: 1.05rem;
+      letter-spacing: .12em;
+    }
+
+    .marca-texto span {
+      margin-top: 4px;
+      color: #bdcbe0;
+      font-size: .69rem;
+      letter-spacing: .03em;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 27px;
+      font-size: .9rem;
+    }
+
+    .menu a {
+      color: #d3deed;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .menu a:hover,
+    .menu a:focus-visible {
+      color: #fff;
+    }
+
+    .menu .enlace-contacto {
+      padding: 10px 16px;
+      border: 1px solid #397ce0;
+      border-radius: 8px;
+      color: #fff;
+    }
+
+    .portada {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 82% 45%, rgb(32 105 205 / 23%), transparent 36%),
+        linear-gradient(118deg, var(--azul-noche) 0%, #0b2140 58%, #102d51 100%);
+      color: var(--blanco);
+    }
+
+    .portada::before {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px);
+      background-size: 48px 48px;
+      content: "";
+      mask-image: linear-gradient(90deg, transparent, #000);
+      pointer-events: none;
+    }
+
+    .portada-interior {
+      position: relative;
+      min-height: 560px;
+      display: grid;
+      grid-template-columns: 1fr 1.04fr;
+      align-items: center;
+      gap: 30px;
+      padding-block: 70px 78px;
+    }
+
+    .portada-texto {
+      max-width: 550px;
+      animation: aparecer .7s ease-out both;
+    }
+
+    .etiqueta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #a9caff;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .etiqueta::before {
+      width: 22px;
+      height: 2px;
+      background: #4b91ff;
+      content: "";
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 18px 0;
+      font-size: clamp(2.6rem, 5vw, 4.45rem);
+      letter-spacing: -.055em;
+      line-height: 1.06;
+    }
+
+    h1 span {
+      color: #71aaff;
+    }
+
+    .portada-texto > p {
+      max-width: 510px;
+      margin: 0;
+      color: #c1cde0;
+      font-size: 1.08rem;
+    }
+
+    .acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .boton {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-size: .92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s ease, background-color .2s ease;
+    }
+
+    .boton:hover {
+      transform: translateY(-2px);
+    }
+
+    .boton-principal {
+      background: var(--azul);
+      color: #fff;
+    }
+
+    .boton-principal:hover {
+      background: #2879f2;
+    }
+
+    .boton-secundario {
+      border-color: #536982;
+      color: #fff;
+    }
+
+    .boton-secundario:hover {
+      background: rgb(255 255 255 / 8%);
+    }
+
+    .ilustracion {
+      width: 100%;
+      max-width: 570px;
+      justify-self: end;
+      animation: flotar 6s ease-in-out infinite;
+    }
+
+    .ilustracion svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .ilustracion figcaption {
+      margin-top: 8px;
+      color: #8299b6;
+      font-size: .72rem;
+      text-align: right;
+    }
+
+    .banda-datos {
+      position: relative;
+      margin-top: -1px;
+      background: #fff;
+      box-shadow: 0 12px 30px rgb(18 39 69 / 6%);
+    }
+
+    .datos-interior {
+      min-height: 108px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+    }
+
+    .dato {
+      padding: 12px 28px;
+      border-right: 1px solid var(--borde);
+      text-align: center;
+    }
+
+    .dato:last-child {
+      border-right: 0;
+    }
+
+    .dato strong {
+      display: block;
+      color: var(--azul-profundo);
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+
+    .dato span {
+      color: var(--texto-suave);
+      font-size: .87rem;
+    }
+
+    .seccion {
+      padding-block: 88px;
+      scroll-margin-top: 24px;
+    }
+
+    .seccion-cabecera {
+      max-width: 680px;
+      margin: 0 auto 36px;
+      text-align: center;
+    }
+
+    .seccion-cabecera .etiqueta {
+      color: var(--azul);
+    }
+
+    .seccion-cabecera h2,
+    .empresa-texto h2 {
+      margin: 12px 0;
+      color: var(--azul-profundo);
+      font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+    }
+
+    .seccion-cabecera p,
+    .empresa-texto p {
+      margin: 0;
+      color: var(--texto-suave);
+      font-size: 1rem;
+    }
+
+    .empresa {
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      align-items: center;
+      gap: 70px;
+    }
+
+    .empresa-marca {
+      min-height: 265px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #dce8f8;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at center, #fff 0 25%, transparent 26%),
+        linear-gradient(140deg, #eaf2ff, #f8fbff);
+    }
+
+    .empresa-marca svg {
+      width: min(58%, 190px);
+      color: var(--azul);
+    }
+
+    .empresa-texto .etiqueta {
+      color: var(--azul);
+    }
+
+    .empresa-texto h2 {
+      margin-top: 12px;
+    }
+
+    .empresa-texto p + p {
+      margin-top: 13px;
+    }
+
+    .actividad {
+      background: #edf3fa;
+    }
+
+    .actividad-tarjeta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      border: 1px solid #dce6f1;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 14px 36px rgb(17 48 85 / 6%);
+    }
+
+    .actividad-descripcion {
+      padding: 38px 42px;
+    }
+
+    .actividad-descripcion h3 {
+      margin: 0 0 12px;
+      color: var(--azul-profundo);
+      font-size: 1.45rem;
+    }
+
+    .actividad-descripcion p {
+      margin: 0;
+      color: var(--texto-suave);
+    }
+
+    .actividad-llamadas {
+      display: grid;
+      align-content: center;
+      gap: 16px;
+      padding: 34px 42px;
+      background: var(--azul-profundo);
+      color: #fff;
+    }
+
+    .actividad-llamadas div {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: #e0ebfc;
+      font-size: .95rem;
+    }
+
+    .actividad-llamadas span {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      flex: 0 0 31px;
+      place-items: center;
+      border-radius: 50%;
+      background: #174b8d;
+      color: #9dc2ff;
+      font-weight: 700;
+    }
+
+    .servicios {
+      padding-bottom: 96px;
+    }
+
+    .rejilla-servicios {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .tarjeta-servicio {
+      min-height: 220px;
+      padding: 25px 24px;
+      border: 1px solid var(--borde);
+      border-radius: 13px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgb(18 39 69 / 3%);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+
+    .tarjeta-servicio:hover {
+      transform: translateY(-4px);
+      border-color: #c3d8f8;
+      box-shadow: 0 14px 30px rgb(18 65 130 / 10%);
+    }
+
+    .icono-servicio {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 11px;
+      background: var(--azul-claro);
+      color: var(--azul);
+    }
+
+    .icono-servicio svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .tarjeta-servicio h3 {
+      margin: 0 0 7px;
+      color: var(--azul-profundo);
+      font-size: 1.08rem;
+    }
+
+    .tarjeta-servicio p {
+      margin: 0;
+      color: var(--texto-suave);
+      font-size: .91rem;
+    }
+
+    .pie {
+      padding-block: 25px;
+      background: var(--azul-noche);
+      color: #b7c5d8;
+      font-size: .84rem;
+    }
+
+    .pie-interior {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+    }
+
+    .pie p {
+      margin: 0;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes flotar {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @media (max-width: 800px) {
+      .contenedor {
+        width: min(100% - 36px, var(--ancho));
+      }
+
+      .barra {
+        min-height: 74px;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 13px;
+        padding-block: 14px;
+      }
+
+      .menu {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 18px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        font-size: .84rem;
+        white-space: nowrap;
+      }
+
+      .menu .enlace-contacto {
+        padding: 5px 10px;
+      }
+
+      .portada-interior {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-block: 64px 46px;
+      }
+
+      .portada-texto {
+        max-width: 650px;
+      }
+
+      .ilustracion {
+        width: min(100%, 560px);
+        justify-self: center;
+      }
+
+      .ilustracion figcaption {
+        text-align: center;
+      }
+
+      .seccion {
+        padding-block: 68px;
+      }
+
+      .empresa {
+        grid-template-columns: .72fr 1.28fr;
+        gap: 35px;
+      }
+
+      .actividad-descripcion,
+      .actividad-llamadas {
+        padding: 30px;
+      }
+
+      .rejilla-servicios {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .contenedor {
+        width: calc(100% - 32px);
+      }
+
+      .marca-texto span {
+        font-size: .65rem;
+      }
+
+      .menu {
+        gap: 15px;
+      }
+
+      .portada-interior {
+        padding-top: 48px;
+      }
+
+      h1 {
+        font-size: clamp(2.45rem, 12vw, 3.45rem);
+      }
+
+      .portada-texto > p {
+        font-size: 1rem;
+      }
+
+      .acciones {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .boton {
+        width: 100%;
+      }
+
+      .datos-interior {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        padding-block: 8px;
+      }
+
+      .dato {
+        padding: 14px 8px;
+        border-right: 0;
+        border-bottom: 1px solid var(--borde);
+      }
+
+      .dato:last-child {
+        border-bottom: 0;
+      }
+
+      .seccion {
+        padding-block: 58px;
+      }
+
+      .empresa {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .empresa-marca {
+        min-height: 190px;
+      }
+
+      .actividad-tarjeta {
+        grid-template-columns: 1fr;
+      }
+
+      .actividad-descripcion,
+      .actividad-llamadas {
+        padding: 26px 23px;
+      }
+
+      .rejilla-servicios {
+        grid-template-columns: 1fr;
+      }
+
+      .tarjeta-servicio {
+        min-height: auto;
+      }
+
+      .pie-interior {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <a class="marca" href="#inicio" aria-label="ARGIA Instalaciones Eléctricas, inicio">
+        <span class="marca-simbolo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M13.5 2.5 5.8 13h5.1l-.5 8.5L18.2 11h-5.1l.4-8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="marca-texto">
+          <strong>ARGIA</strong>
+          <span>INSTALACIONES ELÉCTRICAS</span>
+        </span>
+      </a>
+      <nav class="menu" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#empresa">Quiénes somos</a>
+        <a href="#actividad">Qué hacemos</a>
+        <a href="#servicios">Servicios</a>
+        <a class="enlace-contacto" href="#servicios">Conócenos</a>
+      </nav>
     </div>
   </header>
 
-  <!-- CONTENIDO PROVISIONAL (Sprint 1: sustituidlo por vuestra portada) -->
-  <main class="flex-1 max-w-5xl mx-auto px-4 py-16">
-    <p class="uppercase tracking-widest text-sm text-slate-500">Instalaciones eléctricas desde 2001</p>
-    <h1 class="text-4xl font-bold mt-2">Bienvenido a la instalación conectada de ARGIA</h1>
-    <p class="mt-4 text-xl font-semibold text-amber-600">Hola majo</p>
-    <p class="mt-4 text-lg text-slate-600 max-w-2xl">
-      Esta web mostrará cómo la nube y las tecnologías digitales ayudan a una empresa instaladora:
-      partes de intervención digitales, cuadros eléctricos conectados y propuestas de mejora.
-    </p>
-    <p class="mt-8 text-xs text-slate-400">Página provisional de la plantilla de clase.</p>
+  <main>
+    <section class="portada" id="inicio" aria-labelledby="titulo-principal">
+      <div class="contenedor portada-interior">
+        <div class="portada-texto">
+          <span class="etiqueta">Soluciones eléctricas · Bizkaia</span>
+          <h1 id="titulo-principal">Energía que impulsa <span>tu futuro.</span></h1>
+          <p>
+            Diseñamos, instalamos y cuidamos sistemas eléctricos para hogares,
+            comercios e industria. Experiencia y tecnología al servicio de cada proyecto.
+          </p>
+          <div class="acciones">
+            <a class="boton boton-principal" href="#servicios">
+              Descubre nuestros servicios
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="boton boton-secundario" href="#empresa">Conoce ARGIA</a>
+          </div>
+        </div>
+
+        <figure class="ilustracion">
+          <svg viewBox="0 0 620 430" role="img" aria-labelledby="titulo-ilustracion descripcion-ilustracion">
+            <title id="titulo-ilustracion">Ilustración de una instalación eléctrica industrial</title>
+            <desc id="descripcion-ilustracion">Nave industrial, cuadro eléctrico y líneas de energía en azul.</desc>
+            <defs>
+              <linearGradient id="luz" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#4f9bff" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#4f9bff" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#173d68"/>
+                <stop offset="1" stop-color="#0b1c32"/>
+              </linearGradient>
+            </defs>
+            <circle cx="342" cy="205" r="177" fill="url(#luz)"/>
+            <path d="M48 348h518" stroke="#7191b5" stroke-opacity=".5" stroke-width="2"/>
+            <path d="M89 348V190l112-70 113 70v158" fill="#102b4b" stroke="#7394ba" stroke-width="2"/>
+            <path d="M89 190h225M201 120v228" stroke="#7394ba" stroke-opacity=".55" stroke-width="2"/>
+            <path d="M111 206h66v78h-66zM225 206h66v78h-66z" fill="#0b1b2e" stroke="#4d7fb5" stroke-width="2"/>
+            <path d="M124 219h40M124 231h40M124 243h40M238 219h40M238 231h40M238 243h40" stroke="#3d75ad" stroke-width="3"/>
+            <path d="m122 348 22-64h32l20 64M235 348l20-64h32l20 64" fill="#0a1a2c" stroke="#547ba4" stroke-width="2"/>
+            <path d="M314 348V162l100-56 103 56v186" fill="#0d2541" stroke="#83a6ce" stroke-width="2"/>
+            <path d="M314 162h203M414 106v242" stroke="#83a6ce" stroke-opacity=".55" stroke-width="2"/>
+            <path d="M334 180h62v83h-62zM433 180h63v83h-63z" fill="#0a1a2d" stroke="#456f9d" stroke-width="2"/>
+            <path d="M346 193h38M346 207h38M346 221h38M445 193h39M445 207h39M445 221h39" stroke="#3c74ab" stroke-width="3"/>
+            <path d="M347 348v-85h37v85M447 348v-85h37v85" fill="#09192b" stroke="#557da6" stroke-width="2"/>
+            <path d="M58 156h64l25-24h95M492 127h54l26 25" fill="none" stroke="#4c9aff" stroke-width="2" stroke-dasharray="5 7"/>
+            <circle cx="58" cy="156" r="5" fill="#76b2ff"/>
+            <circle cx="572" cy="152" r="5" fill="#76b2ff"/>
+            <rect x="414" y="214" width="87" height="111" rx="8" fill="url(#panel)" stroke="#82b5f7" stroke-width="2"/>
+            <rect x="425" y="226" width="65" height="24" rx="4" fill="#071729" stroke="#426f9f"/>
+            <path d="M435 239h25" stroke="#56a4ff" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="480" cy="239" r="3" fill="#64d8a2"/>
+            <path d="M426 268h27v39h-27zM461 268h29v39h-29z" fill="#102d4e" stroke="#426f9f"/>
+            <path d="M434 276v22M443 276v22M470 276v22M480 276v22" stroke="#81b7f4" stroke-width="2"/>
+            <path d="m392 144 15-24h-13l9-19-25 30h14l-7 13Z" fill="#77b5ff"/>
+            <path d="M375 321c-18 0-27-12-27-26M375 321h21" fill="none" stroke="#3c87e7" stroke-width="2"/>
+            <circle cx="348" cy="295" r="4" fill="#66aaff"/>
+            <rect x="51" y="89" width="97" height="42" rx="8" fill="#0d2542" stroke="#416d9d"/>
+            <path d="M66 110h13l6-10 8 19 7-13h16" fill="none" stroke="#71b4ff" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="129" cy="110" r="3" fill="#61d6a0"/>
+          </svg>
+          <figcaption>Ilustración vectorial original de una instalación industrial.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="banda-datos" aria-label="ARGIA en cifras">
+      <div class="contenedor datos-interior">
+        <div class="dato">
+          <strong>Desde 2001</strong>
+          <span>Experiencia y confianza</span>
+        </div>
+        <div class="dato">
+          <strong>18 profesionales</strong>
+          <span>Un equipo a tu lado</span>
+        </div>
+        <div class="dato">
+          <strong>Bizkaia</strong>
+          <span>Conocemos nuestro entorno</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="empresa" aria-labelledby="titulo-empresa">
+      <div class="contenedor empresa">
+        <div class="empresa-marca" aria-hidden="true">
+          <svg viewBox="0 0 180 180" fill="none">
+            <path d="M99 18 47 93h34l-4 69 57-82h-35l7-62Z" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/>
+            <circle cx="90" cy="90" r="77" stroke="currentColor" stroke-opacity=".18" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="empresa-texto">
+          <span class="etiqueta">Quiénes somos</span>
+          <h2 id="titulo-empresa">Cercanía, experiencia y compromiso.</h2>
+          <p>
+            ARGIA Instalaciones Eléctricas S.L. es una empresa instaladora y mantenedora
+            de Bizkaia. Desde 2001, ayudamos a que viviendas, comercios e industrias
+            dispongan de instalaciones eléctricas seguras y fiables.
+          </p>
+          <p>
+            Somos un equipo de 18 personas que trabaja con atención al detalle y busca
+            soluciones adecuadas para cada cliente y cada espacio.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion actividad" id="actividad" aria-labelledby="titulo-actividad">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <span class="etiqueta">Qué hacemos</span>
+          <h2 id="titulo-actividad">Instalaciones pensadas para durar.</h2>
+          <p>Un servicio eléctrico completo, desde el proyecto hasta el cuidado diario de la instalación.</p>
+        </div>
+        <div class="actividad-tarjeta">
+          <div class="actividad-descripcion">
+            <h3>Soluciones eléctricas para cada espacio</h3>
+            <p>
+              Planificamos y ejecutamos instalaciones de baja tensión para viviendas,
+              comercios, edificios e industria. También revisamos, mantenemos y
+              reparamos sistemas existentes para que sigan funcionando con fiabilidad.
+            </p>
+          </div>
+          <div class="actividad-llamadas" aria-label="Nuestro trabajo incluye">
+            <div><span aria-hidden="true">01</span> Proyectar e instalar</div>
+            <div><span aria-hidden="true">02</span> Revisar y mantener</div>
+            <div><span aria-hidden="true">03</span> Modernizar y mejorar</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion servicios" id="servicios" aria-labelledby="titulo-servicios">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <span class="etiqueta">Nuestros servicios</span>
+          <h2 id="titulo-servicios">Energía para lo que viene.</h2>
+          <p>Servicios eléctricos profesionales, con soluciones actuales para necesidades reales.</p>
+        </div>
+
+        <div class="rejilla-servicios">
+          <article class="tarjeta-servicio">
+            <span class="icono-servicio" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M13.5 2.5 5.8 13h5.1l-.5 8.5L18.2 11h-5.1l.4-8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Instalaciones de baja tensión</h3>
+            <p>Instalaciones eléctricas para hogares, comercios y espacios industriales.</p>
+          </article>
+
+          <article class="tarjeta-servicio">
+            <span class="icono-servicio" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3m0 12v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M3 12h3m12 0h3M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <h3>Mantenimiento eléctrico</h3>
+            <p>Revisiones y cuidado periódico para conservar la instalación en buen estado.</p>
+          </article>
+
+          <article class="tarjeta-servicio">
+            <span class="icono-servicio" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Reparaciones</h3>
+            <p>Localización y reparación de averías para recuperar el servicio eléctrico.</p>
+          </article>
+
+          <article class="tarjeta-servicio">
+            <span class="icono-servicio" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M9 18h6m-5 3h4m-2-19a7 7 0 0 0-4 12.75c.6.4 1 1.05 1 1.75h6c0-.7.4-1.35 1-1.75A7 7 0 0 0 12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Iluminación LED</h3>
+            <p>Modernización de sistemas de iluminación con tecnología LED eficiente.</p>
+          </article>
+
+          <article class="tarjeta-servicio">
+            <span class="icono-servicio" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7 17h10a3 3 0 0 0 .4-5.97A5.5 5.5 0 0 0 7 9.5V10a3.5 3.5 0 0 0 0 7Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m13 11-2 3h2l-1 3 3-4h-2l1-2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Puntos de recarga</h3>
+            <p>Instalación de puntos de recarga para vehículos eléctricos.</p>
+          </article>
+
+          <article class="tarjeta-servicio">
+            <span class="icono-servicio" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m12 5 1 2h2l-1.6 1.2.6 2-2-1.2-2 1.2.6-2L9 7h2l1-2Z" fill="currentColor"/></svg>
+            </span>
+            <h3>Autoconsumo fotovoltaico</h3>
+            <p>Soluciones solares para generar y aprovechar energía en tu propio espacio.</p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="bg-slate-900 text-slate-400 text-xs text-center py-6">
-    ARGIA Instalaciones Eléctricas S.L. · Empresa ficticia con fines educativos
+  <footer class="pie">
+    <div class="contenedor pie-interior">
+      <p><strong>ARGIA Instalaciones Eléctricas S.L.</strong> · Bizkaia</p>
+      <p>Empresa ficticia con fines educativos.</p>
+    </div>
   </footer>
 </body>
 </html>
