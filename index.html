@@ -681,6 +681,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="css/menu.css">
+  <script src="js/menu.js" defer></script>
 </head>
 <body>
   <header class="cabecera">
@@ -696,12 +698,16 @@
           <span>INSTALACIONES ELÉCTRICAS</span>
         </span>
       </a>
-      <nav class="menu" aria-label="Navegación principal">
-        <a href="#inicio">Inicio</a>
-        <a href="#empresa">Quiénes somos</a>
-        <a href="#actividad">Qué hacemos</a>
-        <a href="#servicios">Servicios</a>
-        <a class="enlace-contacto" href="#servicios">Conócenos</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="menu" id="menu-principal" aria-label="Navegación principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="nube.html">La nube</a>
+        <a href="partes.html">Partes</a>
+        <a href="instalacion.html">Instalación conectada</a>
+        <a href="tecnologias.html">Tecnologías</a>
+        <a href="propuesta.html">Propuesta</a>
       </nav>
     </div>
   </header>
