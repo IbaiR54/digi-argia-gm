@@ -680,6 +680,143 @@
         transition-duration: .01ms !important;
       }
     }
+  
+    /* Secciones añadidas: mantenimiento conectado y clientes */
+    .mantenimiento-conectado {
+      padding-block: 82px;
+      background: linear-gradient(125deg, #071629, #10345d);
+      color: #fff;
+    }
+
+    .mantenimiento-panel {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 42px;
+      padding: 42px;
+      border: 1px solid rgb(151 190 242 / 25%);
+      border-radius: 18px;
+      background: rgb(255 255 255 / 5%);
+    }
+
+    .mantenimiento-conectado .etiqueta { color: #9fc5ff; }
+    .mantenimiento-conectado h2 {
+      margin: 13px 0;
+      color: #fff;
+      font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+    }
+    .mantenimiento-conectado p {
+      max-width: 650px;
+      margin: 0;
+      color: #c4d2e5;
+    }
+    .ventajas-conectadas {
+      display: grid;
+      gap: 13px;
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .ventajas-conectadas li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      color: #e4edfa;
+    }
+    .ventajas-conectadas li::before {
+      content: "✓";
+      display: grid;
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      place-items: center;
+      border-radius: 50%;
+      background: #174b8d;
+      color: #a9ccff;
+      font-weight: 700;
+    }
+    .mantenimiento-visual {
+      display: grid;
+      min-height: 230px;
+      place-items: center;
+      border: 1px solid rgb(151 190 242 / 20%);
+      border-radius: 14px;
+      background: radial-gradient(circle, rgb(43 116 208 / 28%), transparent 68%);
+    }
+    .mantenimiento-visual svg { width: min(75%, 250px); height: auto; }
+    .mantenimiento-conectado .boton { margin-top: 27px; }
+
+    .clientes { background: #edf3fa; }
+    .rejilla-clientes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .tarjeta-cliente {
+      min-height: 190px;
+      padding: 23px;
+      border: 1px solid #dce6f1;
+      border-radius: 13px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgb(18 39 69 / 4%);
+    }
+    .cliente-icono {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 15px;
+      border-radius: 11px;
+      background: var(--azul-claro);
+      color: var(--azul);
+      font-size: 1.2rem;
+    }
+    .tarjeta-cliente h3 {
+      margin: 0 0 5px;
+      color: var(--azul-profundo);
+      font-size: 1.05rem;
+    }
+    .tarjeta-cliente p {
+      margin: 0;
+      color: var(--texto-suave);
+      font-size: .9rem;
+    }
+    .cliente-detalles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+    .cliente-etiqueta {
+      padding: 4px 9px;
+      border-radius: 20px;
+      background: #eef4fc;
+      color: #365578;
+      font-size: .75rem;
+    }
+    .cliente-etiqueta.monitorizado {
+      background: #e5f7ee;
+      color: #17663d;
+    }
+    .estado-clientes {
+      margin: 22px 0 0;
+      color: var(--texto-suave);
+      font-size: .88rem;
+      text-align: center;
+    }
+
+    @media (max-width: 800px) {
+      .mantenimiento-panel { grid-template-columns: 1fr; padding: 30px; }
+      .mantenimiento-visual { min-height: 190px; }
+      .rejilla-clientes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .mantenimiento-panel { padding: 24px; }
+      .rejilla-clientes { grid-template-columns: 1fr; }
+    }
+
   </style>
   <link rel="stylesheet" href="css/menu.css">
   <script src="js/menu.js" defer></script>
@@ -903,6 +1040,52 @@
         </div>
       </div>
     </section>
+  
+    <section class="seccion mantenimiento-conectado" id="mantenimiento-conectado" aria-labelledby="titulo-mantenimiento-conectado">
+      <div class="contenedor mantenimiento-panel">
+        <div>
+          <span class="etiqueta">Nuevo servicio</span>
+          <h2 id="titulo-mantenimiento-conectado">Mantenimiento conectado: tu instalación, siempre bajo control.</h2>
+          <p>Conectamos los equipos de medida con la nube para conocer mejor el estado de las instalaciones, anticiparnos a posibles incidencias y ayudar a nuestros clientes a utilizar la energía de forma más eficiente.</p>
+          <ul class="ventajas-conectadas">
+            <li>Supervisión de parámetros eléctricos mediante analizadores de redes.</li>
+            <li>Consulta de datos de la instalación desde la nube.</li>
+            <li>Detección temprana de anomalías para prevenir averías.</li>
+            <li>Análisis del consumo para identificar oportunidades de ahorro.</li>
+          </ul>
+          <a class="boton boton-principal" href="instalacion.html">Descubre el servicio <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="mantenimiento-visual" aria-hidden="true">
+          <svg viewBox="0 0 280 220" fill="none">
+            <rect x="67" y="24" width="146" height="166" rx="14" fill="#102d4e" stroke="#6da9f5" stroke-width="2"/>
+            <rect x="84" y="42" width="112" height="58" rx="7" fill="#071729" stroke="#4779b5"/>
+            <path d="M94 81h17l12-21 14 29 13-19h36" stroke="#71b4ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="185" cy="51" r="4" fill="#62d6a0"/>
+            <rect x="84" y="114" width="48" height="54" rx="6" fill="#173c64" stroke="#4779b5"/>
+            <rect x="144" y="114" width="52" height="54" rx="6" fill="#173c64" stroke="#4779b5"/>
+            <path d="M96 128h24M96 139h24M96 150h16M155 128h30M155 139h30M155 150h20" stroke="#8abaff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M24 105h31m170 0h31M140 7v12m0 174v15" stroke="#4c9aff" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 6"/>
+            <circle cx="24" cy="105" r="5" fill="#70adff"/><circle cx="256" cy="105" r="5" fill="#70adff"/>
+            <path d="M140 7c-8 0-13 5-13 12h26c0-7-5-12-13-12Z" fill="#70adff"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion clientes" id="clientes" aria-labelledby="titulo-clientes">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <span class="etiqueta">Confían en ARGIA</span>
+          <h2 id="titulo-clientes">Nuestros clientes</h2>
+          <p>Trabajamos con instalaciones y actividades diferentes, adaptando cada servicio a sus necesidades.</p>
+        </div>
+        <div class="rejilla-clientes" id="rejilla-clientes" aria-live="polite">
+          <article class="tarjeta-cliente"><p>Cargando clientes...</p></article>
+        </div>
+        <p class="estado-clientes" id="estado-clientes" role="status">Consultando el listado de clientes.</p>
+      </div>
+    </section>
+
   </main>
 
   <footer class="pie">
@@ -911,5 +1094,7 @@
       <p>Empresa ficticia con fines educativos.</p>
     </div>
   </footer>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="js/clientes.js" defer></script>
 </body>
 </html>
