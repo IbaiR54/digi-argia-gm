@@ -4,24 +4,72 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071629">
+  <meta name="description" content="Qué es la nube, sus modelos de servicio y cómo utiliza ARGIA las herramientas digitales.">
   <title>La nube en ARGIA | ARGIA</title>
   <link rel="stylesheet" href="css/menu.css">
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #f5f8fc; color: #17283d; font-family: Arial, Helvetica, sans-serif; line-height: 1.6; }
-    .contenedor { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
-    .cabecera { background: #071629; color: #fff; }
-    .marca { display: inline-flex; align-items: center; gap: 11px; color: #fff; text-decoration: none; }
-    .marca-simbolo { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid #347ce6; border-radius: 12px; background: #102b4b; color: #72a8ff; font-size: 1.5rem; }
-    .marca-texto { display: grid; line-height: 1.15; }
-    .marca-texto strong { font-size: 1.05rem; letter-spacing: .12em; }
-    .marca-texto span { margin-top: 4px; color: #bdcbe0; font-size: .69rem; }
-    main { flex: 1; padding-block: 76px; }
-    h1 { margin: 0; color: #0c2340; font-size: clamp(2rem, 5vw, 3.2rem); }
-    .pie { padding-block: 25px; background: #071629; color: #b7c5d8; font-size: .84rem; }
-    .pie-interior { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
-    .pie p { margin: 0; }
-    @media (max-width: 560px) { .contenedor { width: calc(100% - 32px); } main { padding-block: 54px; } .pie-interior { flex-direction: column; } }
+    :root { --azul:#0b2543; --azul2:#164879; --azul3:#eaf2fc; --azul4:#347ce6; --texto:#24364b; --muted:#607187; --fondo:#f4f7fb; --borde:#dce5ef; --blanco:#fff; }
+    body { margin:0; min-height:100vh; display:flex; flex-direction:column; background:var(--fondo); color:var(--texto); font-family:Arial,Helvetica,sans-serif; line-height:1.65; }
+    .contenedor { width:min(1160px,calc(100% - 48px)); margin-inline:auto; }
+    .cabecera { background:#071629; color:#fff; }
+    .marca { display:inline-flex; align-items:center; gap:11px; color:#fff; text-decoration:none; }
+    .marca-simbolo { width:40px; height:40px; display:grid; place-items:center; border:1px solid #347ce6; border-radius:12px; background:#102b4b; color:#72a8ff; font-size:1.5rem; }
+    .marca-texto { display:grid; line-height:1.15; }
+    .marca-texto strong { font-size:1.05rem; letter-spacing:.12em; }
+    .marca-texto span { margin-top:4px; color:#bdcbe0; font-size:.69rem; }
+    main { flex:1; padding:58px 0 76px; }
+    .intro { padding:48px; border-radius:24px; color:#fff; background:linear-gradient(120deg,#0b2543,#164879 72%,#2364a5); box-shadow:0 18px 40px rgb(11 37 67 / 15%); }
+    .etiqueta { display:inline-block; margin-bottom:12px; color:#9fc5ff; font-size:.78rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+    h1 { margin:0 0 14px; font-size:clamp(2.2rem,5vw,3.5rem); line-height:1.1; }
+    .intro p { max-width:760px; margin:0; color:#e0eafa; font-size:1.08rem; }
+    .seccion { margin-top:54px; }
+    .seccion h2 { margin:0 0 10px; color:var(--azul); font-size:clamp(1.55rem,3vw,2.1rem); line-height:1.2; }
+    .bajada { max-width:820px; margin:0 0 24px; color:var(--muted); }
+    .panel { padding:26px; border:1px solid var(--borde); border-radius:18px; background:var(--blanco); box-shadow:0 8px 24px rgb(20 49 80 / 5%); }
+    .analogia { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .analogia article { padding:22px; border-radius:15px; background:#f0f5fb; }
+    .analogia h3,.tarjeta h3 { margin:0 0 8px; color:var(--azul); font-size:1.08rem; }
+    .analogia p,.tarjeta p { margin:0; color:var(--muted); }
+    .flujo { display:flex; align-items:stretch; justify-content:center; gap:10px; margin-top:22px; }
+    .paso { flex:1; min-width:0; display:grid; place-items:center; padding:18px 12px; border:1px solid #cbdcf0; border-radius:13px; background:#f7faff; color:var(--azul); text-align:center; font-weight:700; }
+    .paso span { display:block; margin-bottom:5px; font-size:1.5rem; }
+    .flecha { align-self:center; color:var(--azul4); font-size:1.5rem; font-weight:700; }
+    .nota { margin:18px 0 0; padding:14px 17px; border-left:4px solid var(--azul4); border-radius:8px; background:#edf4fd; color:#35516f; }
+    .rejilla { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .tarjeta { padding:23px; border:1px solid var(--borde); border-radius:16px; background:#fff; }
+    .icono { width:42px; height:42px; display:grid; place-items:center; margin-bottom:13px; border-radius:12px; background:var(--azul3); color:var(--azul2); font-size:1.3rem; font-weight:700; }
+    .ejemplo { display:inline-block; margin-top:13px; padding:5px 10px; border-radius:999px; background:#edf4fd; color:#24568d; font-size:.83rem; font-weight:700; }
+    .tabla-contenedor { overflow-x:auto; border:1px solid var(--borde); border-radius:16px; background:#fff; box-shadow:0 8px 24px rgb(20 49 80 / 5%); }
+    table { width:100%; border-collapse:collapse; font-size:.91rem; }
+    th,td { padding:15px 14px; border-bottom:1px solid var(--borde); text-align:left; vertical-align:top; }
+    th { background:#102d4e; color:#fff; font-size:.82rem; letter-spacing:.02em; }
+    tbody tr:last-child td { border-bottom:0; }
+    tbody tr:nth-child(even) { background:#f8fafd; }
+    td strong { color:var(--azul); }
+    .modelo { display:inline-block; padding:3px 9px; border-radius:999px; background:#eaf2fc; color:#24568d; font-size:.78rem; font-weight:700; white-space:nowrap; }
+    .listas { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .lista-panel { padding:25px; border:1px solid var(--borde); border-radius:17px; background:#fff; }
+    .lista-panel h3 { margin:0 0 15px; color:var(--azul); font-size:1.2rem; }
+    .punto { display:flex; gap:12px; margin:13px 0 0; }
+    .punto-icono { flex:0 0 30px; width:30px; height:30px; display:grid; place-items:center; border-radius:50%; background:#eaf2fc; color:#24568d; font-weight:700; }
+    .punto p { margin:0; color:var(--muted); }
+    .punto strong { color:var(--azul); }
+    .pie { padding-block:25px; background:#071629; color:#b7c5d8; font-size:.84rem; }
+    .pie-interior { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 24px; }
+    .pie p { margin:0; }
+    @media(max-width:850px) { .rejilla { grid-template-columns:1fr 1fr; } table { min-width:930px; } }
+    @media(max-width:650px) {
+      .contenedor { width:calc(100% - 32px); }
+      main { padding:34px 0 54px; }
+      .intro { padding:30px 23px; border-radius:18px; }
+      .analogia,.listas,.rejilla { grid-template-columns:1fr; }
+      .flujo { flex-direction:column; }
+      .flecha { transform:rotate(90deg); }
+      .paso { width:100%; }
+      .panel { padding:19px; }
+      .pie-interior { flex-direction:column; }
+    }
   </style>
   <script src="js/menu.js" defer></script>
 </head>
@@ -43,7 +91,109 @@
       </nav>
     </div>
   </header>
-  <main class="contenedor"><h1>La nube en ARGIA</h1></main>
-  <footer class="pie"><div class="contenedor pie-interior"><p><strong>ARGIA Instalaciones Eléctricas S.L.</strong> · Bizkaia</p><p>Empresa ficticia con fines educativos.</p></div></footer>
+
+  <main class="contenedor">
+    <section class="intro">
+      <span class="etiqueta">Digitalización · ARGIA</span>
+      <h1>La nube en ARGIA</h1>
+      <p>La nube permite guardar información y utilizar herramientas a través de Internet. Gracias a ella, ARGIA puede consultar partes de trabajo y datos eléctricos sin depender de un único ordenador de la oficina.</p>
+    </section>
+
+    <section class="seccion" aria-labelledby="que-es">
+      <h2 id="que-es">¿Qué es la nube?</h2>
+      <p class="bajada">La nube es un conjunto de servidores conectados a Internet que almacenan datos y ejecutan servicios. En vez de guardar todo en un ordenador de la empresa, podemos acceder a la información desde distintos dispositivos autorizados.</p>
+      <div class="analogia">
+        <article>
+          <h3>Una comparación: la red eléctrica</h3>
+          <p>En una instalación eléctrica recibimos energía desde una red común. No necesitamos tener una central eléctrica en la empresa: usamos la energía cuando la necesitamos.</p>
+        </article>
+        <article>
+          <h3>La misma idea en Internet</h3>
+          <p>Con la nube usamos servidores y programas de proveedores externos. No necesitamos comprar ni mantener todos esos equipos en ARGIA: accedemos a ellos mediante Internet.</p>
+        </article>
+      </div>
+      <div class="panel" style="margin-top:18px">
+        <strong style="color:#0b2543">Cómo llega la información hasta ARGIA</strong>
+        <div class="flujo" role="img" aria-label="ARGIA se conecta a Internet, accede a servicios en la nube y consulta información y herramientas">
+          <div class="paso"><span>🏢</span>ARGIA</div><div class="flecha" aria-hidden="true">→</div>
+          <div class="paso"><span>🌐</span>Internet</div><div class="flecha" aria-hidden="true">→</div>
+          <div class="paso"><span>☁️</span>Servicios en la nube</div><div class="flecha" aria-hidden="true">→</div>
+          <div class="paso"><span>📊</span>Datos y herramientas</div>
+        </div>
+        <p class="nota">Para utilizar estos servicios necesitamos conexión a Internet, una cuenta cuando corresponda y permisos adecuados. Si se corta Internet, el acceso puede quedar interrumpido temporalmente.</p>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="modelos">
+      <h2 id="modelos">Modelos de servicios en la nube</h2>
+      <p class="bajada">Hay distintas formas de ofrecer recursos digitales. Se suelen agrupar en tres modelos:</p>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <div class="icono">I</div>
+          <h3>IaaS · Infraestructura como servicio</h3>
+          <p>Alquila recursos informáticos como servidores, redes y almacenamiento. El proveedor mantiene los equipos físicos y el cliente configura lo que necesita.</p>
+          <span class="ejemplo">Ejemplo: una máquina virtual en Microsoft Azure</span>
+        </article>
+        <article class="tarjeta">
+          <div class="icono">P</div>
+          <h3>PaaS · Plataforma como servicio</h3>
+          <p>Ofrece un entorno preparado para desarrollar, probar o publicar aplicaciones sin tener que administrar toda la infraestructura.</p>
+          <span class="ejemplo">Ejemplo: GitHub Pages para publicar una web estática</span>
+        </article>
+        <article class="tarjeta">
+          <div class="icono">S</div>
+          <h3>SaaS · Software como servicio</h3>
+          <p>Permite utilizar una aplicación a través de Internet. El proveedor se encarga de mantener el programa y sus servidores.</p>
+          <span class="ejemplo">Ejemplo: Google Sheets para trabajar con hojas de cálculo</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="herramientas">
+      <h2 id="herramientas">Servicios que utilizamos en este proyecto</h2>
+      <p class="bajada">Estas herramientas nos ayudan a crear la web, recoger información y consultar los datos de la instalación conectada. La clasificación indica el modelo más parecido a su función principal; algunos servicios combinan características.</p>
+      <div class="tabla-contenedor">
+        <table>
+          <thead><tr><th>Servicio</th><th>¿Para qué lo usamos?</th><th>Modelo</th><th>Coste</th><th>¿Qué pasaría si dejara de funcionar?</th></tr></thead>
+          <tbody>
+            <tr><td><strong>GitHub</strong></td><td>Guardar el código de la web, organizar los archivos y controlar las versiones y cambios.</td><td><span class="modelo">SaaS</span></td><td>Plan gratuito y planes de pago con funciones y límites diferentes.</td><td>No podríamos consultar o guardar cambios en el repositorio mientras dure el fallo. Se podría trabajar con una copia local y subirla después.</td></tr>
+            <tr><td><strong>GitHub Pages</strong></td><td>Publicar la página web de ARGIA para que se pueda visitar desde Internet.</td><td><span class="modelo">PaaS</span></td><td>Disponible sin coste para sitios compatibles en repositorios públicos; existen condiciones según el plan.</td><td>La web podría dejar de estar disponible. Habría que esperar a que se recupere o publicarla en otro servicio de alojamiento.</td></tr>
+            <tr><td><strong>GitHub Codespaces</strong></td><td>Programar y editar la web desde un entorno de desarrollo que funciona en la nube.</td><td><span class="modelo">PaaS</span></td><td>Incluye cuotas gratuitas según el tipo de cuenta; el uso adicional puede ser de pago.</td><td>No podríamos utilizar ese entorno temporalmente. Podríamos editar los archivos desde un ordenador con otro editor.</td></tr>
+            <tr><td><strong>GitHub Copilot</strong></td><td>Recibir ayuda para escribir, revisar y mejorar el código de la página.</td><td><span class="modelo">SaaS / asistente</span></td><td>Dispone de opciones gratuitas con límites y planes de pago.</td><td>Perderíamos la ayuda automática, pero podríamos seguir programando manualmente o con otra herramienta.</td></tr>
+            <tr><td><strong>Google Forms</strong></td><td>Crear el formulario digital para que los técnicos registren sus partes de intervención.</td><td><span class="modelo">SaaS</span></td><td>Disponible sin coste con una cuenta personal; las opciones de organización pueden depender del plan de Google.</td><td>Los técnicos no podrían enviar partes mediante ese formulario. Se podría usar un registro alternativo y pasar los datos después.</td></tr>
+            <tr><td><strong>Google Sheets</strong></td><td>Guardar, ordenar y revisar las respuestas de los formularios y sus datos.</td><td><span class="modelo">SaaS</span></td><td>Disponible sin coste con una cuenta personal; Google Workspace ofrece planes de pago.</td><td>No podríamos consultar o actualizar la hoja durante el fallo. Harían falta copias de seguridad o un registro temporal.</td></tr>
+            <tr><td><strong>Plataforma del analizador de redes</strong></td><td>Consultar las mediciones eléctricas que envían los analizadores instalados en los cuadros de la panadería.</td><td><span class="modelo">SaaS</span></td><td>Depende del fabricante, del equipo y de la licencia contratada; no tenemos confirmado el coste.</td><td>Se perdería temporalmente la consulta remota de las mediciones. Habría que revisar el equipo y recuperar los datos almacenados si es posible.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">Los costes pueden cambiar según el tipo de cuenta, el uso y las condiciones del proveedor. Esta tabla describe opciones generales, no confirma que ARGIA tenga contratados planes de pago.</p>
+    </section>
+
+    <section class="seccion" aria-labelledby="pros-contras">
+      <h2 id="pros-contras">Ventajas e inconvenientes de la nube para ARGIA</h2>
+      <p class="bajada">La nube facilita el trabajo diario, pero también crea dependencias que la empresa debe tener en cuenta.</p>
+      <div class="listas">
+        <article class="lista-panel">
+          <h3>✓ 3 ventajas</h3>
+          <div class="punto"><span class="punto-icono">1</span><p><strong>Acceso desde cualquier lugar.</strong> Los técnicos pueden consultar la información autorizada desde el móvil o desde la oficina, sin depender de un único ordenador.</p></div>
+          <div class="punto"><span class="punto-icono">2</span><p><strong>Información centralizada y actualizada.</strong> Los partes digitales y las mediciones eléctricas se pueden consultar en un mismo entorno y compartir con las personas autorizadas.</p></div>
+          <div class="punto"><span class="punto-icono">3</span><p><strong>Menos infraestructura propia.</strong> ARGIA no necesita comprar y mantener todos los servidores y equipos necesarios para estos servicios.</p></div>
+        </article>
+        <article class="lista-panel">
+          <h3>! 3 inconvenientes</h3>
+          <div class="punto"><span class="punto-icono">1</span><p><strong>Dependencia de Internet.</strong> Si falla la conexión, puede ser difícil consultar los datos o registrar los partes de intervención.</p></div>
+          <div class="punto"><span class="punto-icono">2</span><p><strong>Seguridad y privacidad.</strong> Hay que proteger los datos de los clientes, utilizar contraseñas seguras y controlar quién tiene permiso para acceder.</p></div>
+          <div class="punto"><span class="punto-icono">3</span><p><strong>Costes y dependencia del proveedor.</strong> Algunos servicios tienen límites gratuitos o requieren pagos. Cambiar de plataforma puede llevar tiempo y trabajo.</p></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-interior">
+      <p><strong>ARGIA Instalaciones Eléctricas S.L.</strong> · Bizkaia</p>
+      <p>Empresa ficticia con fines educativos.</p>
+    </div>
+  </footer>
 </body>
 </html>
