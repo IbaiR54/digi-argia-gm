@@ -1,0 +1,22 @@
+/* Menú común de ARGIA: escritorio, móvil y página activa */
+.cabecera { position: sticky; top: 0; z-index: 20; box-shadow: 0 8px 24px rgb(0 0 0 / 12%); }
+.barra { min-height: 78px; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; padding-block: 10px; }
+.menu { display: flex; align-items: center; justify-content: flex-end; gap: clamp(10px, 1.7vw, 24px); font-size: .88rem; }
+.menu a { position: relative; display: inline-flex; align-items: center; min-height: 42px; color: #d3deed; text-decoration: none; white-space: nowrap; transition: color .2s ease; }
+.menu a::after { position: absolute; right: 0; bottom: 3px; left: 0; height: 2px; background: #64a0ff; content: ""; transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+.menu a:hover, .menu a:focus-visible, .menu a[aria-current="page"] { color: #fff; }
+.menu a:hover::after, .menu a:focus-visible::after, .menu a[aria-current="page"]::after { transform: scaleX(1); }
+.menu-toggle { display: none; width: 44px; height: 42px; padding: 9px; border: 1px solid #41658c; border-radius: 9px; background: #102b4b; cursor: pointer; }
+.menu-toggle span { display: block; width: 22px; height: 2px; margin: 4px auto; border-radius: 2px; background: #fff; transition: transform .2s ease, opacity .2s ease; }
+.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-6px) rotate(-45deg); }
+@media (max-width: 900px) {
+  .barra { position: relative; min-height: 72px; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
+  .menu-toggle { display: block; flex: 0 0 44px; }
+  .menu { position: absolute; top: calc(100% - 1px); right: 0; left: 0; display: none; align-items: stretch; flex-direction: column; gap: 0; padding: 8px 18px 14px; border-top: 1px solid #254364; background: #071629; box-shadow: 0 14px 22px rgb(0 0 0 / 20%); }
+  .menu.abierto { display: flex; }
+  .menu a { min-height: 46px; padding: 8px 4px; border-bottom: 1px solid rgb(255 255 255 / 9%); }
+  .menu a::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .menu, .menu a, .menu a::after, .menu-toggle span { transition: none; } }
