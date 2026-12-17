@@ -1,0 +1,111 @@
+/* ARGIA · Sistema visual corporativo unificado */
+:root{
+  --argia-navy:#071a2e;--argia-blue:#1769d2;--argia-cyan:#5aa7ff;
+  --argia-ink:#172b40;--argia-muted:#61748a;--argia-bg:#f3f6fa;
+  --argia-line:#dce5ef;--argia-white:#fff;--argia-radius:18px;
+  --argia-shadow:0 18px 48px rgba(8,31,56,.09);
+}
+html{scroll-behavior:smooth}
+body{background:var(--argia-bg)!important;color:var(--argia-ink)!important;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif!important;line-height:1.68}
+::selection{background:#cfe3ff;color:var(--argia-navy)}
+a{transition:color .2s ease,background-color .2s ease,border-color .2s ease,transform .2s ease}
+.contenedor{width:min(1200px,calc(100% - 56px))!important}
+.cabecera{position:sticky!important;top:0;z-index:50;background:rgba(7,26,46,.97)!important;color:#fff;box-shadow:0 8px 28px rgba(3,18,34,.16);backdrop-filter:blur(14px)}
+.barra{min-height:82px!important;gap:28px}
+.marca{gap:13px!important}
+.marca-simbolo{width:44px!important;height:44px!important;border-radius:13px!important;border:1px solid rgba(112,171,255,.55)!important;background:linear-gradient(145deg,#15385e,#0c2745)!important;color:#8dbbff!important;box-shadow:inset 0 1px rgba(255,255,255,.12)}
+.marca-simbolo svg{width:24px;height:24px}
+.marca-texto strong{font-size:1.12rem!important;letter-spacing:.16em!important}
+.marca-texto span{font-size:.66rem!important;letter-spacing:.09em;color:#aebfd2!important}
+.menu{gap:clamp(12px,1.8vw,27px)!important;font-size:.86rem!important}
+.menu a{font-weight:550;letter-spacing:.01em}
+.menu .enlace-contacto{border-radius:8px!important;border-color:#4b8de1!important;background:rgba(36,105,185,.12)}
+.menu-toggle{border-radius:10px!important}
+.portada{background:linear-gradient(115deg,rgba(5,22,40,.98),rgba(8,37,68,.93)),url("https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=2000&q=85") center/cover!important}
+.portada::before{opacity:.55}
+.portada-interior{min-height:590px!important;grid-template-columns:1fr 1fr!important;gap:54px!important;padding-block:86px 92px!important}
+.portada-texto{animation:none!important;max-width:590px}
+.etiqueta{font-size:.72rem!important;letter-spacing:.16em!important}
+h1{letter-spacing:-.045em!important}
+.portada h1{font-size:clamp(2.8rem,5vw,4.7rem)!important;line-height:1.04!important;margin:22px 0!important}
+.portada-texto>p{font-size:1.08rem!important;color:#d0dbea!important;line-height:1.8}
+.acciones{gap:14px!important;margin-top:34px!important}
+.boton{min-height:50px!important;padding:0 22px!important;border-radius:9px!important;letter-spacing:.01em;box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.boton:hover{transform:translateY(-2px)}
+.boton-principal{background:var(--argia-blue)!important}
+.boton-secundario{border-color:rgba(207,225,247,.45)!important}
+.ilustracion{max-width:600px!important;animation:none!important;filter:drop-shadow(0 22px 35px rgba(0,0,0,.2))}
+.ilustracion figcaption{color:#b4c6dc!important}
+.banda-datos{box-shadow:0 12px 34px rgba(8,31,56,.07)!important}
+.datos-interior{min-height:118px!important}
+.dato{padding:18px 28px!important}
+.dato strong{font-size:1.65rem!important;letter-spacing:-.03em}
+.dato span{font-size:.88rem!important}
+.seccion{padding-block:94px!important;scroll-margin-top:100px}
+.seccion-cabecera{max-width:720px!important;margin-bottom:44px!important}
+.seccion-cabecera h2,.empresa-texto h2{font-size:clamp(2rem,3.3vw,2.8rem)!important;letter-spacing:-.045em!important}
+.seccion-cabecera p,.empresa-texto p{line-height:1.8}
+.empresa{gap:76px!important}
+.empresa-marca{min-height:310px!important;border-radius:20px!important;background:linear-gradient(145deg,#e7eff9,#fff)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
+.actividad{background:#eaf0f6!important}
+.actividad-tarjeta{border-radius:20px!important;border-color:#dbe5ef!important;box-shadow:var(--argia-shadow)!important}
+.actividad-descripcion{padding:46px!important}
+.actividad-llamadas{padding:42px!important;background:linear-gradient(145deg,#0b2745,#123c66)!important}
+.servicios{background:#fff}
+.rejilla-servicios,.rejilla-clientes{gap:20px!important}
+.tarjeta-servicio,.tarjeta-cliente{border:1px solid var(--argia-line)!important;border-radius:16px!important;background:#fff!important;box-shadow:0 8px 26px rgba(8,31,56,.045)!important;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important}
+.tarjeta-servicio:hover,.tarjeta-cliente:hover{transform:translateY(-4px);border-color:#b8d2f2!important;box-shadow:0 18px 36px rgba(8,31,56,.1)!important}
+.icono-servicio{border-radius:13px!important;background:#eaf2fc!important;color:#1b5da7!important}
+.mantenimiento-conectado{background:#edf3f9!important}
+.mantenimiento-panel{border:1px solid var(--argia-line)!important;border-radius:20px!important;box-shadow:var(--argia-shadow)!important}
+.mantenimiento-visual{border-radius:16px!important;overflow:hidden}
+.ventajas-conectadas{gap:14px}
+.clientes{background:#fff}
+.estado-clientes{color:var(--argia-muted)}
+.pie{background:#06182b!important;color:#b9c9dc!important}
+.pie-interior{padding-block:8px}
+.pie a{color:#dce9f8}
+.intro{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.12)!important;border-radius:22px!important;padding:58px!important;background:linear-gradient(115deg,#071a2e 0%,#10365d 72%,#174b7b 100%)!important;box-shadow:0 22px 48px rgba(7,26,46,.16)!important}
+.intro:after{position:absolute;right:-90px;bottom:-180px;width:430px;height:430px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 42px rgba(255,255,255,.025),0 0 0 88px rgba(255,255,255,.02);content:"";pointer-events:none}
+.intro h1{position:relative;z-index:1;font-size:clamp(2.5rem,5vw,3.8rem)!important;letter-spacing:-.05em}
+.intro p{position:relative;z-index:1;line-height:1.85}
+.seccion h2{letter-spacing:-.035em}
+.panel,.tarjeta,.lista-panel,.tabla-contenedor{border-color:var(--argia-line)!important;border-radius:17px!important;box-shadow:0 10px 30px rgba(8,31,56,.055)!important}
+.analogia article{border:1px solid #e4ebf3;border-radius:14px!important;background:#f7f9fc!important}
+.paso{border-radius:12px!important;background:#f7faff!important}
+.nota{border-radius:10px!important}
+th{background:#0b2948!important}
+tbody tr:nth-child(even){background:#f7f9fc!important}
+.lista-panel{background:#fff}
+main.contenedor:not(:has(.intro)){padding-top:84px!important;padding-bottom:100px!important}
+main.contenedor:not(:has(.intro))>h1{padding:38px 42px!important;border:1px solid #dce6f1;border-left:4px solid var(--argia-blue);border-radius:16px;background:linear-gradient(110deg,#fff,#f2f6fb);box-shadow:0 12px 34px rgba(8,31,56,.06);font-size:clamp(2.2rem,4vw,3.3rem)!important;letter-spacing:-.045em!important}
+@media(max-width:900px){
+ .contenedor{width:min(100% - 40px,760px)!important}
+ .portada-interior{min-height:auto!important;grid-template-columns:1fr!important;padding-block:76px!important;gap:35px!important}
+ .portada-texto{max-width:720px}
+ .ilustracion{justify-self:center;max-width:650px!important}
+ .empresa{gap:38px!important}
+}
+@media(max-width:650px){
+ .contenedor{width:calc(100% - 32px)!important}
+ .barra{min-height:72px!important}
+ .portada-interior{padding-block:62px!important}
+ .portada h1{font-size:clamp(2.55rem,12vw,3.5rem)!important}
+ .portada-texto>p{font-size:1rem!important}
+ .acciones{align-items:stretch}
+ .boton{flex:1 1 100%}
+ .datos-interior{grid-template-columns:1fr!important;padding-block:12px}
+ .dato{border-right:0!important;border-bottom:1px solid var(--argia-line);padding:15px!important}
+ .dato:last-child{border-bottom:0}
+ .seccion{padding-block:66px!important}
+ .empresa{grid-template-columns:1fr!important;gap:30px!important}
+ .empresa-marca{min-height:220px!important}
+ .actividad-tarjeta{grid-template-columns:1fr!important}
+ .actividad-descripcion,.actividad-llamadas{padding:28px!important}
+ .intro{padding:34px 25px!important;border-radius:17px!important}
+ .intro h1{font-size:2.55rem!important}
+ main.contenedor:not(:has(.intro)){padding-top:48px!important;padding-bottom:64px!important}
+ main.contenedor:not(:has(.intro))>h1{padding:28px 24px!important}
+ .pie-interior{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
