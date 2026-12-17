@@ -1,0 +1,11 @@
+{
+  "workbench.colorCustomizations": {
+    "scmGraph.foreground1": "#1677E8",
+    "scmGraph.foreground2": "#2496F3",
+    "scmGraph.foreground3": "#42B4FF",
+    "scmGraph.foreground4": "#1455B8",
+    "scmGraph.foreground5": "#78C8FF",
+    "scmGraph.historyItemRefColor": "#F28C28",
+    "scmGraph.historyItemRemoteRefColor": "#F5A044"
+  }
+}
