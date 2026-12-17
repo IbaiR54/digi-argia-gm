@@ -109,3 +109,15 @@ main.contenedor:not(:has(.intro))>h1{padding:38px 42px!important;border:1px soli
  .pie-interior{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Refuerzo de identidad azul ARGIA en toda la web */
+:root{--argia-blue:#1268df;--argia-cyan:#69b5ff;--argia-bg:#eef4fc}
+.cabecera{background:linear-gradient(100deg,#04172d 0%,#082b50 62%,#0b3d73 100%)!important;border-bottom:1px solid rgba(105,181,255,.24)}
+.menu a[aria-current="page"]{color:#fff!important}
+.menu a[aria-current="page"]::after,.menu a:hover::after{background:#69b5ff!important}
+.boton-principal,.menu .enlace-contacto{background:linear-gradient(135deg,#1268df,#2588f5)!important}
+.seccion-cabecera .etiqueta,.empresa-texto .etiqueta{color:#1268df!important}
+.tarjeta-servicio:hover,.tarjeta-cliente:hover{border-color:#8bbcff!important}
+.icono-servicio,.cliente-icono,.cliente-imagen{background:linear-gradient(145deg,#e1efff,#f4f8ff)!important;color:#1268df!important}
+.pie{background:linear-gradient(100deg,#04172d,#0a315a)!important}
+@media(max-width:900px){.menu{background:#062342!important;border-top-color:#1d5790!important}}
