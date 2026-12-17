@@ -46,87 +46,6 @@
       margin-inline: auto;
     }
 
-    .cabecera {
-      position: relative;
-      z-index: 1;
-      background: var(--azul-noche);
-      color: var(--blanco);
-    }
-
-    .barra {
-      min-height: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .marca {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-    }
-
-    .marca-simbolo {
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      border: 1px solid #347ce6;
-      border-radius: 12px;
-      background: #102b4b;
-      color: #72a8ff;
-    }
-
-    .marca-simbolo svg {
-      width: 23px;
-      height: 23px;
-    }
-
-    .marca-texto {
-      display: grid;
-      line-height: 1.15;
-    }
-
-    .marca-texto strong {
-      font-size: 1.05rem;
-      letter-spacing: .12em;
-    }
-
-    .marca-texto span {
-      margin-top: 4px;
-      color: #bdcbe0;
-      font-size: .69rem;
-      letter-spacing: .03em;
-    }
-
-    .menu {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 27px;
-      font-size: .9rem;
-    }
-
-    .menu a {
-      color: #d3deed;
-      text-decoration: none;
-      transition: color .2s ease;
-    }
-
-    .menu a:hover,
-    .menu a:focus-visible {
-      color: #fff;
-    }
-
-    .menu .enlace-contacto {
-      padding: 10px 16px;
-      border: 1px solid #397ce0;
-      border-radius: 8px;
-      color: #fff;
-    }
-
     .portada {
       position: relative;
       overflow: hidden;
@@ -431,17 +350,30 @@
     .rejilla-servicios {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 20px;
     }
 
     .tarjeta-servicio {
-      min-height: 220px;
+      position: relative;
+      min-height: 232px;
       padding: 25px 24px;
+      overflow: hidden;
       border: 1px solid var(--borde);
       border-radius: 13px;
       background: #fff;
       box-shadow: 0 8px 24px rgb(18 39 69 / 3%);
       transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+
+    .tarjeta-servicio::before {
+      position: absolute;
+      top: 0;
+      left: 24px;
+      width: 0;
+      height: 3px;
+      background: var(--azul);
+      content: "";
+      transition: width .22s ease;
     }
 
     .tarjeta-servicio:hover {
@@ -450,20 +382,31 @@
       box-shadow: 0 14px 30px rgb(18 65 130 / 10%);
     }
 
+    .tarjeta-servicio:hover::before {
+      width: 48px;
+    }
+
     .icono-servicio {
-      width: 46px;
-      height: 46px;
+      width: 50px;
+      height: 50px;
       display: grid;
       place-items: center;
       margin-bottom: 18px;
       border-radius: 11px;
       background: var(--azul-claro);
       color: var(--azul);
+      transition: transform .22s ease, background-color .22s ease, color .22s ease;
+    }
+
+    .tarjeta-servicio:hover .icono-servicio {
+      transform: translateY(-2px);
+      background: var(--azul);
+      color: #fff;
     }
 
     .icono-servicio svg {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
     }
 
     .tarjeta-servicio h3 {
@@ -476,6 +419,186 @@
       margin: 0;
       color: var(--texto-suave);
       font-size: .91rem;
+    }
+
+    .mantenimiento-conectado {
+      background: #edf3fa;
+    }
+
+    .mantenimiento-panel {
+      padding: clamp(28px, 5vw, 52px);
+      overflow: hidden;
+      border: 1px solid #1c3c63;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 90% 8%, rgb(44 111 197 / 25%), transparent 32%),
+        linear-gradient(125deg, var(--azul-noche), var(--azul-profundo));
+      box-shadow: 0 18px 42px rgb(7 22 41 / 12%);
+      color: #fff;
+    }
+
+    .mantenimiento-cabecera {
+      max-width: 720px;
+      margin-bottom: 30px;
+    }
+
+    .mantenimiento-cabecera .etiqueta {
+      color: #91bdff;
+    }
+
+    .mantenimiento-cabecera h2 {
+      margin: 12px 0;
+      color: #fff;
+      font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+    }
+
+    .mantenimiento-cabecera p {
+      max-width: 650px;
+      margin: 0;
+      color: #c1cde0;
+    }
+
+    .rejilla-mantenimiento {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .beneficio-mantenimiento {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid rgb(187 211 242 / 17%);
+      border-radius: 12px;
+      background: rgb(255 255 255 / 5%);
+    }
+
+    .beneficio-numero {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      flex: 0 0 36px;
+      place-items: center;
+      border-radius: 10px;
+      background: #174b8d;
+      color: #a9caff;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
+    .beneficio-mantenimiento h3 {
+      margin: 0 0 4px;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .beneficio-mantenimiento p {
+      margin: 0;
+      color: #c1cde0;
+      font-size: .9rem;
+    }
+
+    .clientes {
+      background: #fff;
+    }
+
+    .rejilla-clientes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .tarjeta-cliente {
+      min-width: 0;
+      padding: 22px;
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgb(18 39 69 / 4%);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .tarjeta-cliente:hover {
+      transform: translateY(-3px);
+      border-color: #c3d8f8;
+      box-shadow: 0 14px 30px rgb(18 65 130 / 9%);
+    }
+
+    .cliente-cabecera {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 17px;
+    }
+
+    .cliente-icono,
+    .cliente-imagen {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      flex: 0 0 54px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid #d5e5fb;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #eaf2ff, #f8fbff);
+      color: var(--azul);
+      font-size: 1.45rem;
+    }
+
+    .cliente-imagen {
+      object-fit: cover;
+    }
+
+    .cliente-cabecera h3 {
+      margin: 0;
+      color: var(--azul-profundo);
+      font-size: 1.02rem;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .cliente-tipo {
+      margin: 4px 0 0;
+      color: var(--texto-suave);
+      font-size: .88rem;
+    }
+
+    .cliente-datos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cliente-dato {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #f1f5fa;
+      color: #455972;
+      font-size: .78rem;
+    }
+
+    .cliente-monitorizacion {
+      margin: 15px 0 0;
+      padding-top: 13px;
+      border-top: 1px solid var(--borde);
+      color: var(--azul-profundo);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    .estado-clientes {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 20px;
+      border: 1px dashed #cbd7e6;
+      border-radius: 12px;
+      color: var(--texto-suave);
+      text-align: center;
     }
 
     .pie {
@@ -523,29 +646,6 @@
         width: min(100% - 36px, var(--ancho));
       }
 
-      .barra {
-        min-height: 74px;
-        align-items: flex-start;
-        flex-direction: column;
-        justify-content: center;
-        gap: 13px;
-        padding-block: 14px;
-      }
-
-      .menu {
-        width: 100%;
-        justify-content: flex-start;
-        gap: 18px;
-        overflow-x: auto;
-        padding-bottom: 2px;
-        font-size: .84rem;
-        white-space: nowrap;
-      }
-
-      .menu .enlace-contacto {
-        padding: 5px 10px;
-      }
-
       .portada-interior {
         min-height: auto;
         grid-template-columns: 1fr;
@@ -583,6 +683,10 @@
       .rejilla-servicios {
         grid-template-columns: repeat(2, 1fr);
       }
+
+      .rejilla-clientes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 560px) {
@@ -592,10 +696,6 @@
 
       .marca-texto span {
         font-size: .65rem;
-      }
-
-      .menu {
-        gap: 15px;
       }
 
       .portada-interior {
@@ -665,6 +765,19 @@
         min-height: auto;
       }
 
+      .rejilla-mantenimiento,
+      .rejilla-clientes {
+        grid-template-columns: 1fr;
+      }
+
+      .mantenimiento-panel {
+        padding: 27px 20px;
+      }
+
+      .tarjeta-cliente {
+        padding: 19px;
+      }
+
       .pie-interior {
         flex-direction: column;
       }
@@ -681,11 +794,13 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="css/navegacion.css">
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
   <header class="cabecera">
     <div class="contenedor barra">
-      <a class="marca" href="#inicio" aria-label="ARGIA Instalaciones Eléctricas, inicio">
+      <a class="marca" href="index.html" aria-label="ARGIA Instalaciones Eléctricas, inicio">
         <span class="marca-simbolo" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none">
             <path d="M13.5 2.5 5.8 13h5.1l-.5 8.5L18.2 11h-5.1l.4-8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
@@ -696,12 +811,17 @@
           <span>INSTALACIONES ELÉCTRICAS</span>
         </span>
       </a>
-      <nav class="menu" aria-label="Navegación principal">
-        <a href="#inicio">Inicio</a>
-        <a href="#empresa">Quiénes somos</a>
-        <a href="#actividad">Qué hacemos</a>
-        <a href="#servicios">Servicios</a>
-        <a class="enlace-contacto" href="#servicios">Conócenos</a>
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="icono-menu" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="solo-lectura">Abrir menú</span>
+      </button>
+      <nav class="menu" id="menu-principal" aria-label="Navegación principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="nube.html">La nube</a>
+        <a href="partes.html">Partes de intervención</a>
+        <a href="instalacion.html">Instalación conectada</a>
+        <a href="tecnologias.html">Tecnologías habilitadoras</a>
+        <a href="propuesta.html">Propuesta</a>
       </nav>
     </div>
   </header>
@@ -851,8 +971,8 @@
             <span class="icono-servicio" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="M13.5 2.5 5.8 13h5.1l-.5 8.5L18.2 11h-5.1l.4-8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
             </span>
-            <h3>Instalaciones de baja tensión</h3>
-            <p>Instalaciones eléctricas para hogares, comercios y espacios industriales.</p>
+            <h3>Instalaciones eléctricas de baja tensión</h3>
+            <p>Montaje eléctrico para viviendas, comercios y espacios industriales.</p>
           </article>
 
           <article class="tarjeta-servicio">
@@ -860,15 +980,15 @@
               <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3m0 12v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M3 12h3m12 0h3M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/></svg>
             </span>
             <h3>Mantenimiento eléctrico</h3>
-            <p>Revisiones y cuidado periódico para conservar la instalación en buen estado.</p>
+            <p>Revisiones periódicas para conservar la instalación en buen estado.</p>
           </article>
 
           <article class="tarjeta-servicio">
             <span class="icono-servicio" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
-            <h3>Reparaciones</h3>
-            <p>Localización y reparación de averías para recuperar el servicio eléctrico.</p>
+            <h3>Reparaciones y averías</h3>
+            <p>Localización y reparación de averías para restablecer el servicio eléctrico.</p>
           </article>
 
           <article class="tarjeta-servicio">
@@ -876,24 +996,86 @@
               <svg viewBox="0 0 24 24" fill="none"><path d="M9 18h6m-5 3h4m-2-19a7 7 0 0 0-4 12.75c.6.4 1 1.05 1 1.75h6c0-.7.4-1.35 1-1.75A7 7 0 0 0 12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
             <h3>Iluminación LED</h3>
-            <p>Modernización de sistemas de iluminación con tecnología LED eficiente.</p>
+            <p>Actualización de sistemas de iluminación con tecnología LED.</p>
           </article>
 
           <article class="tarjeta-servicio">
             <span class="icono-servicio" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="M7 17h10a3 3 0 0 0 .4-5.97A5.5 5.5 0 0 0 7 9.5V10a3.5 3.5 0 0 0 0 7Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m13 11-2 3h2l-1 3 3-4h-2l1-2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
             </span>
-            <h3>Puntos de recarga</h3>
-            <p>Instalación de puntos de recarga para vehículos eléctricos.</p>
+            <h3>Puntos de recarga para vehículos eléctricos</h3>
+            <p>Instalación de puntos de recarga en viviendas, comercios y empresas.</p>
           </article>
 
           <article class="tarjeta-servicio">
             <span class="icono-servicio" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m12 5 1 2h2l-1.6 1.2.6 2-2-1.2-2 1.2.6-2L9 7h2l1-2Z" fill="currentColor"/></svg>
             </span>
-            <h3>Autoconsumo fotovoltaico</h3>
-            <p>Soluciones solares para generar y aprovechar energía en tu propio espacio.</p>
+            <h3>Autoconsumo y energía fotovoltaica</h3>
+            <p>Instalaciones fotovoltaicas para generar y aprovechar energía solar.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion mantenimiento-conectado" aria-labelledby="titulo-mantenimiento">
+      <div class="contenedor">
+        <div class="mantenimiento-panel">
+          <div class="mantenimiento-cabecera">
+            <span class="etiqueta">Mantenimiento conectado</span>
+            <h2 id="titulo-mantenimiento">Anticiparse a las averías también es cuidar.</h2>
+            <p>
+              Conectamos los analizadores de redes con la nube para conocer el estado
+              de las instalaciones y ayudar a mantenerlas en mejores condiciones.
+            </p>
+          </div>
+          <div class="rejilla-mantenimiento">
+            <article class="beneficio-mantenimiento">
+              <span class="beneficio-numero" aria-hidden="true">01</span>
+              <div>
+                <h3>Supervisión de la instalación</h3>
+                <p>Los analizadores de redes miden el funcionamiento eléctrico.</p>
+              </div>
+            </article>
+            <article class="beneficio-mantenimiento">
+              <span class="beneficio-numero" aria-hidden="true">02</span>
+              <div>
+                <h3>Datos desde la nube</h3>
+                <p>Consulta los datos y el estado de la instalación a distancia.</p>
+              </div>
+            </article>
+            <article class="beneficio-mantenimiento">
+              <span class="beneficio-numero" aria-hidden="true">03</span>
+              <div>
+                <h3>Detección temprana</h3>
+                <p>Identifica posibles problemas antes de que causen averías.</p>
+              </div>
+            </article>
+            <article class="beneficio-mantenimiento">
+              <span class="beneficio-numero" aria-hidden="true">04</span>
+              <div>
+                <h3>Consumo y mantenimiento</h3>
+                <p>Ayuda a mejorar el consumo energético y planificar el mantenimiento.</p>
+              </div>
+            </article>
+          </div>
+          <a class="boton boton-principal" href="instalacion.html">
+            Descubre el servicio
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion clientes" aria-labelledby="titulo-clientes">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <span class="etiqueta">Nuestros clientes</span>
+          <h2 id="titulo-clientes">Soluciones para cada tipo de instalación.</h2>
+          <p>Estos son algunos de los clientes de ARGIA y los datos de servicio disponibles.</p>
+        </div>
+        <div class="rejilla-clientes" id="rejilla-clientes" aria-live="polite" aria-busy="true">
+          <p class="estado-clientes">Cargando clientes...</p>
         </div>
       </div>
     </section>
@@ -905,5 +1087,8 @@
       <p>Empresa ficticia con fines educativos.</p>
     </div>
   </footer>
+  <script src="js/menu.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
+  <script src="js/clientes.js" defer></script>
 </body>
 </html>
